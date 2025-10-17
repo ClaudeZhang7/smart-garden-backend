@@ -7,13 +7,18 @@ import { SendAdminRevocationEmailListener } from './listeners/send-admin-revocat
 import { SendProfileUpdatedEmailListener } from './listeners/send-profile-updated-email.listener';
 import { SendAdminPromotionEmailListener } from './listeners/send-admin-promotion-email.listener';
 import { SendAccountDeletionEmailListener } from './listeners/send-account-deletion-email.listener';
+import { SendPasswordResetConfirmationEmailListener } from './listeners/send-password-reset-confirmation-email.listener';
+import { SendForgotPasswordEmailListener } from './listeners/send-forgot-password-email.listener';
 
 @Module({
   providers: [EmailService, SendWelcomeEmailListener,
      SendProfileUpdatedEmailListener, 
      SendAdminRevocationEmailListener, 
      SendAdminPromotionEmailListener, 
-     SendAccountDeletionEmailListener],
+     SendAccountDeletionEmailListener,
+     SendForgotPasswordEmailListener,
+     SendPasswordResetConfirmationEmailListener
+   ],
   imports: [ConfigModule],
   exports: [EmailService],
   controllers: [EmailController]
