@@ -1,0 +1,21 @@
+import { Module } from '@nestjs/common';
+import { EmailService } from './email.service';
+import { ConfigModule } from '@nestjs/config/dist/config.module';
+import { EmailController } from './email.controller';
+import { SendWelcomeEmailListener } from './listeners/send-welcome-email-on-user-created.listener';
+import { SendAdminRevocationEmailListener } from './listeners/send-admin-revocation-email.listener';
+import { SendProfileUpdatedEmailListener } from './listeners/send-profile-updated-email.listener';
+import { SendAdminPromotionEmailListener } from './listeners/send-admin-promotion-email.listener';
+import { SendAccountDeletionEmailListener } from './listeners/send-account-deletion-email.listener';
+
+@Module({
+  providers: [EmailService, SendWelcomeEmailListener,
+     SendProfileUpdatedEmailListener, 
+     SendAdminRevocationEmailListener, 
+     SendAdminPromotionEmailListener, 
+     SendAccountDeletionEmailListener],
+  imports: [ConfigModule],
+  exports: [EmailService],
+  controllers: [EmailController]
+})
+export class EmailModule {}
