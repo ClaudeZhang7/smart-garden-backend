@@ -1,0 +1,23 @@
+import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
+import { UserRole } from '../enums/user-role.enum';
+
+@Entity({ name: 'app_users' })
+export class User {
+  @PrimaryGeneratedColumn('uuid')
+  uid: string;
+
+  @Column()
+  first_name: string;
+
+  @Column()
+  last_name: string;
+
+  @Column({ unique: true })
+  email: string;
+
+  @Column()
+  password: string;
+
+  @Column('simple-array')
+  roles: UserRole[] = [UserRole.GARDENER_ROLE]; // rôle par défaut
+}
