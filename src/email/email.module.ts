@@ -9,6 +9,9 @@ import { SendAdminPromotionEmailListener } from './listeners/send-admin-promotio
 import { SendAccountDeletionEmailListener } from './listeners/send-account-deletion-email.listener';
 import { SendPasswordResetConfirmationEmailListener } from './listeners/send-password-reset-confirmation-email.listener';
 import { SendForgotPasswordEmailListener } from './listeners/send-forgot-password-email.listener';
+import { GardenCreatedListener } from './listeners/garden-created.listener';
+import { GardenUpdatedListener } from './listeners/garden-updated.listener';
+import { GardenDeletedListener } from './listeners/garden-deleted.listener';
 
 @Module({
   providers: [EmailService, SendWelcomeEmailListener,
@@ -17,7 +20,10 @@ import { SendForgotPasswordEmailListener } from './listeners/send-forgot-passwor
      SendAdminPromotionEmailListener, 
      SendAccountDeletionEmailListener,
      SendForgotPasswordEmailListener,
-     SendPasswordResetConfirmationEmailListener
+     SendPasswordResetConfirmationEmailListener,
+     GardenCreatedListener,
+    GardenUpdatedListener,
+    GardenDeletedListener,
    ],
   imports: [ConfigModule],
   exports: [EmailService],
