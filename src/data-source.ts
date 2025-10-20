@@ -10,4 +10,5 @@ export const AppDataSource = new DataSource({
   entities: [__dirname + '/**/*.entity{.ts,.js}'],   // ← générique
   migrations: [__dirname + '/migrations/*{.ts,.js}'], // ← générique
   synchronize: false,
+  logging: true,
 });

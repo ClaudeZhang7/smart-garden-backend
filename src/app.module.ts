@@ -8,6 +8,7 @@ import { AuthModule } from './auth/auth.module';
 import { EventEmitter } from 'stream';
 import { EventEmitterModule } from '@nestjs/event-emitter/dist/event-emitter.module';
 import { EmailModule } from './email/email.module';
+import { GardenModule } from './garden/garden.module';
 
 @Module({
   imports: [
@@ -28,6 +29,7 @@ import { EmailModule } from './email/email.module';
     AuthModule,
     EventEmitterModule.forRoot(),
     EmailModule,
+    GardenModule,
   ],
   controllers: [AppController],
   providers: [AppService],
