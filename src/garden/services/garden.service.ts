@@ -56,6 +56,16 @@ export class GardenService {
     }
   }
 
+  async findAll(): Promise<CreateGardenResponseDto[]> {
+  try {
+    const gardens = await this.gardenRepo.find({ relations: ['owner'] });
+    return gardens.map(g => this.toDto(g));
+  } catch (err) {
+    this.logger.error(`Erreur lors de la récupération des jardins: ${err.message}`, err.stack);
+    throw new InternalServerErrorException('Erreur lors de la récupération des jardins');
+  }
+}
+
   async update(id: string, data: UpdateGardenDto): Promise<CreateGardenResponseDto> {
     try {
       const gardenEntity = await this.gardenRepo.findOne({ where: { id }, relations: ['owner'] });

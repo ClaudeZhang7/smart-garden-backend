@@ -76,7 +76,10 @@ export class PlantsService {
   async update(gardenId: string, id: string, dto: UpdatePlantDto): Promise<PlantResponseDto> {
     try {
       const plant = await this.findOneByGarden(gardenId, id);
-      Object.assign(plant, dto);
+      Object.assign(plant, {
+      ...dto,
+      plantedAt: dto.plantedAt ? new Date(dto.plantedAt) : plant.plantedAt,
+    });
       const updated = await this.plantRepo.save(plant);
 
       this.eventEmitter.emit('plant.updated', new PlantUpdatedEvent(gardenId, updated.id, dto));

@@ -15,6 +15,9 @@ import { PlantEventsListener } from './listeners/plant-events.listener';
 import { PlantNeedEventsListener } from './listeners/plant-need-events.listener';
 import { PlantNeedsController } from './controllers/plant-needs.controller';
 import { PlantNeedsService } from './services/plant-needs.service';
+import { WateringEventsListener } from './listeners/watering-events.listener';
+import { WateringsController } from './controllers/ waterings.controller';
+import { WateringsService } from './services/waterings.service';
 
 @Module({
   imports: [
@@ -26,7 +29,21 @@ import { PlantNeedsService } from './services/plant-needs.service';
       Watering,
     ]),
     AuthModule],
-  providers: [GardenService, PlantsService, PlantNeedsService, GardenEventsListener, PlantEventsListener, PlantNeedEventsListener],
-  controllers: [GardenController, PlantsController, PlantNeedsController],
+  providers: [
+    GardenService, 
+    PlantsService, 
+    PlantNeedsService,
+    WateringsService,
+    GardenEventsListener, 
+    PlantEventsListener, 
+    PlantNeedEventsListener,
+    WateringEventsListener
+  ],
+  controllers: [
+    GardenController, 
+    PlantsController, 
+    PlantNeedsController,
+    WateringsController
+  ],
 })
 export class GardenModule {}
