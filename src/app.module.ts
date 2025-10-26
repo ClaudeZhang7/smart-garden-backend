@@ -9,22 +9,24 @@ import { EventEmitter } from 'stream';
 import { EventEmitterModule } from '@nestjs/event-emitter/dist/event-emitter.module';
 import { EmailModule } from './email/email.module';
 import { GardenModule } from './garden/garden.module';
+import { typeOrmE2EConfig } from './config/typeorm.e2e.config';
 
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }), // ← obligatoire pour lire .env globalement
-    TypeOrmModule.forRootAsync({
-      imports: [ConfigModule],
-      inject: [ConfigService],
-      useFactory: (config: ConfigService) => {
-        return {
-          type: 'postgres',
-          url: config.get<string>('DATABASE_URL'),
-          entities: [__dirname + '/**/*.entity{.ts,.js}'],
-          synchronize: true,
-        };
-      },
-    }),
+
+    process.env.NODE_ENV === 'test'
+      ? TypeOrmModule.forRoot(typeOrmE2EConfig)
+      : TypeOrmModule.forRootAsync({
+          imports: [ConfigModule],
+          inject: [ConfigService],
+          useFactory: (config: ConfigService) => ({
+            type: 'postgres',
+            url: config.get<string>('DATABASE_URL'),
+            entities: [__dirname + '/**/*.entity{.ts,.js}'],
+            synchronize: true,
+          }),
+        }),
     UsersModule,
     AuthModule,
     EventEmitterModule.forRoot(),
@@ -34,4 +36,14 @@ import { GardenModule } from './garden/garden.module';
   controllers: [AppController],
   providers: [AppService],
 })
-export class AppModule {}
+export class AppModule {
+  static forRoot(arg0: {
+    isTest: boolean;
+  }):
+    | import('@nestjs/common').Type<any>
+    | import('@nestjs/common').DynamicModule
+    | Promise<import('@nestjs/common').DynamicModule>
+    | import('@nestjs/common').ForwardReference<any> {
+    throw new Error('Method not implemented.');
+  }
+}
