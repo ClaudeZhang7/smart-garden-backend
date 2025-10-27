@@ -12,28 +12,22 @@ test-job:
     - echo "Running Jest tests..."
     - npm run test
 
-# Secret Detection (créé par le template)
-# → tu peux ajuster via les variables globales ci-dessous
-# Le job s’appelle "secret_detection" et tourne dans la stage "secret-detection".
 include:
   - template: Security/SAST.gitlab-ci.yml
   - template: Security/Secret-Detection.gitlab-ci.yml
-  - template: Jobs/Container-Scanning.gitlab-ci.yml   # (optionnel)
+  - template: Jobs/Container-Scanning.gitlab-ci.yml   # optionnel
 
-# Réglages recommandés
+# Place le job Secret Detection dans sa propre stage
+secret_detection:
+  stage: secret-detection
+
+# Ne lance Container Scanning que si un Dockerfile existe
+container_scanning:
+  rules:
+    - exists:
+        - Dockerfile
+
 variables:
-  # Évite le bruit (ajuste selon ton repo)
   SECRET_DETECTION_EXCLUDED_PATHS: "node_modules,dist,build,.gitlab,coverage,.next,.cache"
   SAST_EXCLUDED_PATHS: "node_modules,dist,build,coverage"
-
-  # Désactive le scan historique (rapide) — mets "true" pour scanner tout l’historique git
   SECRET_DETECTION_HISTORIC_SCAN: "false"
-
-  # Si tu utilises PNPM/Yarn PnP etc., ajoute ici les chemins à ignorer
-  # SECRET_DETECTION_EXCLUDED_PATHS: "node_modules,dist,build,.pnpm-store"
-
-# (Optionnel) Ne lancer la sécurité que sur les MRs
-#workflow:
-#  rules:
-#    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-#    - when: never
