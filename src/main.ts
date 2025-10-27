@@ -23,7 +23,6 @@ async function bootstrap() {
       name: 'JWT',
       in: 'header',
     })
-    .addTag('smart-garden')
     .addTag('App', 'Point d’entrée principal de l’API')
     .addTag('Users', 'Gérer les profils utilisateurs : créer, récupérer, mettre à jour et supprimer un compte utilisateur')
     .addTag('Auth', 'Se connecter, et gérer le mot de passe')
