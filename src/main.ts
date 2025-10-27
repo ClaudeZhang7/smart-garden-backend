@@ -31,7 +31,7 @@ async function bootstrap() {
     .addTag('Gardens', 'Gérer les jardins')
     .addTag('Plants', 'Gérer les plantes')
     .addTag('Plant Needs', 'Gérer les besoins spécifiques des espèces de plantes')
-    .addTag('Waterings', 'Planifier et enregistrer des arrosages')
+    .addTag('Waterings', 'Planifier et enregistrer des arrosages pour les plantes')
     .build();
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api', app, document);
