@@ -1,6 +1,8 @@
 stages:
   - test
+  - secret-detection
 
+# Tests Node
 test-job:
   stage: test
   image: node:18
@@ -9,3 +11,23 @@ test-job:
     - npm ci
     - echo "Running Jest tests..."
     - npm run test
+
+include:
+  - template: Security/SAST.gitlab-ci.yml
+  - template: Security/Secret-Detection.gitlab-ci.yml
+  - template: Jobs/Container-Scanning.gitlab-ci.yml   # optionnel
+
+# Place le job Secret Detection dans sa propre stage
+secret_detection:
+  stage: secret-detection
+
+# Ne lance Container Scanning que si un Dockerfile existe
+container_scanning:
+  rules:
+    - exists:
+        - Dockerfile
+
+variables:
+  SECRET_DETECTION_EXCLUDED_PATHS: "node_modules,dist,build,.gitlab,coverage,.next,.cache"
+  SAST_EXCLUDED_PATHS: "node_modules,dist,build,coverage"
+  SECRET_DETECTION_HISTORIC_SCAN: "false"
