@@ -65,3 +65,5 @@ export class CreatePlantNeedDto {
   })
   dummyCheck: any; // hack logique — pas de champ réel, juste pour déclencher la validation
 }
+
+export { EnvironmentParameter };

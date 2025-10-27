@@ -10,21 +10,31 @@ import { EventEmitterModule } from '@nestjs/event-emitter/dist/event-emitter.mod
 import { EmailModule } from './email/email.module';
 import { GardenModule } from './garden/garden.module';
 
+// E2E TypeORM config used in tests (in-memory SQLite)
+const typeOrmE2EConfig = {
+  type: 'sqlite' as const,
+  database: ':memory:',
+  entities: [__dirname + '/**/*.entity{.ts,.js}'],
+  synchronize: true,
+  keepConnectionAlive: true,
+};
+
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }), // ← obligatoire pour lire .env globalement
-    TypeOrmModule.forRootAsync({
-      imports: [ConfigModule],
-      inject: [ConfigService],
-      useFactory: (config: ConfigService) => {
-        return {
-          type: 'postgres',
-          url: config.get<string>('DATABASE_URL'),
-          entities: [__dirname + '/**/*.entity{.ts,.js}'],
-          synchronize: true,
-        };
-      },
-    }),
+
+    process.env.NODE_ENV === 'test'
+      ? TypeOrmModule.forRoot(typeOrmE2EConfig)
+      : TypeOrmModule.forRootAsync({
+          imports: [ConfigModule],
+          inject: [ConfigService],
+          useFactory: (config: ConfigService) => ({
+            type: 'postgres',
+            url: config.get<string>('DATABASE_URL'),
+            entities: [__dirname + '/**/*.entity{.ts,.js}'],
+            synchronize: true,
+          }),
+        }),
     UsersModule,
     AuthModule,
     EventEmitterModule.forRoot(),
