@@ -13,10 +13,16 @@ export class PlantState {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  @ManyToOne(() => PlantSpecies, plantSpecies => plantSpecies.states, { onDelete: 'CASCADE' })
+  @ManyToOne(() => PlantSpecies, (plantSpecies) => plantSpecies.states, {
+    onDelete: 'CASCADE',
+  })
   plantSpecies: PlantSpecies;
 
-  @Column({ type: 'enum', enum: PlantEspeceStatus, default: PlantEspeceStatus.UNKNOWN })
+  @Column({
+    type: process.env.NODE_ENV === 'test' ? 'text' : 'enum',
+    enum: PlantEspeceStatus,
+    default: PlantEspeceStatus.UNKNOWN,
+  })
   status: PlantEspeceStatus;
 
   @Column({ nullable: true })

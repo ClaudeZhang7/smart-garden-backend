@@ -29,7 +29,9 @@ export class EmailService {
       });
       this.logger.log(`📨 Email envoyé à ${to}`);
     } catch (error) {
-      this.logger.error(`Erreur lors de l’envoi de l’email à ${to}: ${error.message}`);
+      this.logger.error(
+        `Erreur lors de l’envoi de l’email à ${to}: ${error.message}`,
+      );
     }
   }
 
@@ -43,7 +45,10 @@ export class EmailService {
   }
 
   //  Email promotion admin
-  async sendAdminPromotionEmail(email: string, firstName: string): Promise<void> {
+  async sendAdminPromotionEmail(
+    email: string,
+    firstName: string,
+  ): Promise<void> {
     const html = `
       <h2>Félicitations, ${firstName} !</h2>
       <p>Vous avez été promu administrateur de Smart Garden.</p>
@@ -52,7 +57,10 @@ export class EmailService {
   }
 
   //  Email révocation admin
-  async sendAdminRevocationEmail(email: string, firstName: string): Promise<void> {
+  async sendAdminRevocationEmail(
+    email: string,
+    firstName: string,
+  ): Promise<void> {
     const html = `
       <h2>Bonjour ${firstName},</h2>
       <p>Votre rôle d’administrateur a été retiré.</p>
@@ -70,7 +78,10 @@ export class EmailService {
   }
 
   // Email profil mis à jour
-  async sendProfileUpdatedEmail(email: string, updatedFields: Record<string, any>): Promise<void> {
+  async sendProfileUpdatedEmail(
+    email: string,
+    updatedFields: Record<string, any>,
+  ): Promise<void> {
     const changes = Object.entries(updatedFields)
       .map(([key, value]) => `<li><b>${key}</b>: ${value}</li>`)
       .join('');
@@ -83,7 +94,10 @@ export class EmailService {
   }
 
   //  Email suppression compte (optionnel)
-  async sendAccountDeletionEmail(email: string, firstName: string): Promise<void> {
+  async sendAccountDeletionEmail(
+    email: string,
+    firstName: string,
+  ): Promise<void> {
     const html = `
       <h2>Bonjour ${firstName},</h2>
       <p>Votre compte Smart Garden a été supprimé. Nous sommes désolés de vous voir partir.</p>
@@ -91,8 +105,12 @@ export class EmailService {
     await this.sendMail(email, 'Compte supprimé', html);
   }
 
-  async sendResetPasswordEmail(email: string, firstName: string, resetLink: string): Promise<void> {
-  const html = `
+  async sendResetPasswordEmail(
+    email: string,
+    firstName: string,
+    resetLink: string,
+  ): Promise<void> {
+    const html = `
     <h2>Réinitialisation de mot de passe</h2>
     <p>Bonjour ${firstName},</p>
     <p>Pour réinitialiser votre mot de passe, cliquez sur le lien ci-dessous :</p>
@@ -101,10 +119,6 @@ export class EmailService {
     <p>Si vous n'avez pas demandé cette réinitialisation, ignorez ce mail.</p>
   `;
 
-  await this.sendMail(
-    email,
-    'Réinitialisation de votre mot de passe',
-    html,
-  );
-}
+    await this.sendMail(email, 'Réinitialisation de votre mot de passe', html);
+  }
 }
