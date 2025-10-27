@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: smart-garden
+    plan: free
+    env: docker
+    dockerfilePath: ./Dockerfile
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: 10000
