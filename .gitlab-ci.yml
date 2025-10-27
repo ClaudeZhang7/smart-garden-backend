@@ -1,14 +1,8 @@
-# You can override the included template(s) by including variable overrides
-# SAST customization: https://docs.gitlab.com/ee/user/application_security/sast/#customizing-the-sast-settings
-# Secret Detection customization: https://docs.gitlab.com/user/application_security/secret_detection/pipeline/configure
-# Dependency Scanning customization: https://docs.gitlab.com/ee/user/application_security/dependency_scanning/#customizing-the-dependency-scanning-settings
-# Container Scanning customization: https://docs.gitlab.com/ee/user/application_security/container_scanning/#customizing-the-container-scanning-settings
-# Note that environment variables can be set in several places
-# See https://docs.gitlab.com/ee/ci/variables/#cicd-variable-precedence
-
 stages:
   - test
+  - secret-detection
 
+# Tests Node
 test-job:
   stage: test
   image: node:18
@@ -18,13 +12,28 @@ test-job:
     - echo "Running Jest tests..."
     - npm run test
 
-# --- Optional: Container Scanning (décommente et configure si tu scans une image) ---
-#container_scanning:
-#  variables:
-#    CS_REGISTRY_USER: "$DOCKER_USER"
-#    CS_REGISTRY_PASSWORD: "$DOCKER_PASSWORD"
-#    CS_IMAGE: "$DOCKER_IMAGE"   # ex: registry.gitlab.com/group/project/app:latest
-
+# Secret Detection (créé par le template)
+# → tu peux ajuster via les variables globales ci-dessous
+# Le job s’appelle "secret_detection" et tourne dans la stage "secret-detection".
 include:
   - template: Security/SAST.gitlab-ci.yml
-  - template: Jobs/Container-Scanning.gitlab-ci.yml
+  - template: Security/Secret-Detection.gitlab-ci.yml
+  - template: Jobs/Container-Scanning.gitlab-ci.yml   # (optionnel)
+
+# Réglages recommandés
+variables:
+  # Évite le bruit (ajuste selon ton repo)
+  SECRET_DETECTION_EXCLUDED_PATHS: "node_modules,dist,build,.gitlab,coverage,.next,.cache"
+  SAST_EXCLUDED_PATHS: "node_modules,dist,build,coverage"
+
+  # Désactive le scan historique (rapide) — mets "true" pour scanner tout l’historique git
+  SECRET_DETECTION_HISTORIC_SCAN: "false"
+
+  # Si tu utilises PNPM/Yarn PnP etc., ajoute ici les chemins à ignorer
+  # SECRET_DETECTION_EXCLUDED_PATHS: "node_modules,dist,build,.pnpm-store"
+
+# (Optionnel) Ne lancer la sécurité que sur les MRs
+#workflow:
+#  rules:
+#    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+#    - when: never
