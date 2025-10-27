@@ -14,10 +14,15 @@ export class Watering {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  @ManyToOne(() => PlantSpecies, plantSpecies => plantSpecies.waterings, { onDelete: 'CASCADE' })
+  @ManyToOne(() => PlantSpecies, (plantSpecies) => plantSpecies.waterings, {
+    onDelete: 'CASCADE',
+  })
   plantSpecies: PlantSpecies;
 
-  @Column({ type: 'enum', enum: WateringMode })
+  @Column({
+    type: process.env.NODE_ENV === 'test' ? 'text' : 'enum',
+    enum: WateringMode,
+  })
   mode: WateringMode;
 
   @Column('float')
@@ -26,10 +31,13 @@ export class Watering {
   @Column()
   duration: number; // en secondes ou minutes
 
-  @Column({ type: 'timestamp', nullable: true })
+  @Column({ type: process.env.NODE_ENV === 'test' ? 'datetime' : 'timestamp' })
   scheduledAt?: Date; // pour planification future
 
-  @Column({ type: 'timestamp', nullable: true })
+  @Column({
+    type: process.env.NODE_ENV === 'test' ? 'datetime' : 'timestamp',
+    nullable: true,
+  })
   executedAt?: Date; // quand l’arrosage a eu lieu
 
   @Column({ default: false })

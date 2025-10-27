@@ -71,6 +71,24 @@ export class GardenController {
   findOne(@Param('gardenId', new ParseUUIDPipe()) gardenId: string): Promise<CreateGardenResponseDto> {
     return this.gardenService.findOne(gardenId);
   }
+  
+
+  // -------------------- FIND ALL --------------------
+@Get()
+@ApiOperation({ summary: 'Lister tous les jardins' })
+@ApiResponse({
+  status: 200,
+  description: 'Liste des jardins',
+  type: [CreateGardenResponseDto],
+})
+@ApiResponse({
+  status: 500,
+  description: 'Erreur lors de la récupération des jardins',
+})
+async findAll(): Promise<CreateGardenResponseDto[]> {
+    return await this.gardenService.findAll();
+  
+}
 
   // -------------------- UPDATE --------------------
   @Patch(':gardenId')

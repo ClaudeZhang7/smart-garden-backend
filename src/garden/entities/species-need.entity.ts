@@ -16,11 +16,13 @@ export class SpeciesNeed {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  @ManyToOne(() => PlantSpecies, plantSpecies => plantSpecies.needs, { onDelete: 'CASCADE' })
+  @ManyToOne(() => PlantSpecies, (plantSpecies) => plantSpecies.needs, {
+    onDelete: 'CASCADE',
+  })
   plantSpecies: PlantSpecies;
 
   @Column({
-    type: 'enum',
+    type: process.env.NODE_ENV === 'test' ? 'text' : 'enum',
     enum: EnvironmentParameter,
   })
   parameter: EnvironmentParameter;
