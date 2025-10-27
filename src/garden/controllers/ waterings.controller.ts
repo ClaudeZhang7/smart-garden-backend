@@ -11,7 +11,7 @@ import {
   InternalServerErrorException,
   NotFoundException,
 } from '@nestjs/common';
-import { ApiBearerAuth, ApiTags, ApiParam, ApiResponse, ApiBody } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiTags, ApiOperation, ApiParam, ApiResponse, ApiBody } from '@nestjs/swagger';
 import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
 import { WateringsService } from '../services/waterings.service';
 import { CreateWateringDto } from '../dto/create-watering.dto';
@@ -21,7 +21,7 @@ import { GardenOwnerOrAdminGuard } from '../guards/garden-owner-or-admin.guard';
 import { PlantBelongsToGardenGuard } from '../guards/plant-belongs-to-garden.guard';
 import { WateringBelongsToPlantGuard } from '../guards/watering-belongs-to-plant.guard';
 
-@ApiTags('waterings')
+@ApiTags('Waterings')
 @ApiBearerAuth()
 @Controller('gardens/:gardenId/plants/:plantId/waterings')
 @UseGuards(JwtAuthGuard, GardenOwnerOrAdminGuard, PlantBelongsToGardenGuard)
@@ -30,6 +30,7 @@ export class WateringsController {
 
   // CREATE watering
   @Post()
+  @ApiOperation({ summary: 'Créer un nouvel arrosage pour une plante dans un jardin' })
   @ApiParam({ name: 'gardenId', type: 'string', description: 'UUID du jardin' })
   @ApiParam({ name: 'plantId', type: 'string', description: 'UUID de la plante' })
   @ApiBody({ type: CreateWateringDto })
@@ -44,6 +45,7 @@ export class WateringsController {
 
   // GET all waterings for a plant
   @Get()
+  @ApiOperation({ summary: 'Lister les arrosages d’une plante spéficique dans un jardin' })
   @ApiParam({ name: 'gardenId', type: 'string', description: 'UUID du jardin' })
   @ApiParam({ name: 'plantId', type: 'string', description: 'UUID de la plante' })
   @ApiResponse({ status: 200, description: 'List of waterings', type: [WateringResponseDto] })
@@ -56,6 +58,7 @@ export class WateringsController {
 
   //  GET one watering
   @Get(':wateringId')
+  @ApiOperation({ summary: 'Obtenir un arrosage d’une plante spécifique dans un jardin' })
   @UseGuards(WateringBelongsToPlantGuard) 
   @ApiParam({ name: 'gardenId', type: 'string', description: 'UUID du jardin' })
   @ApiParam({ name: 'plantId', type: 'string', description: 'UUID de la plante' })
@@ -73,6 +76,7 @@ export class WateringsController {
 
   //  UPDATE watering
   @Patch(':wateringId')
+  @ApiOperation({ summary: 'Mettre à jour un arrosage d’une plante' })
   @UseGuards(WateringBelongsToPlantGuard)
   @ApiParam({ name: 'gardenId', type: 'string' })
   @ApiParam({ name: 'plantId', type: 'string' })
@@ -90,6 +94,7 @@ export class WateringsController {
 
   // DELETE watering
   @Delete(':wateringId')
+  @ApiOperation({ summary: 'Supprimer un arrosage d’une plante' })
   @UseGuards(WateringBelongsToPlantGuard)
   @ApiParam({ name: 'gardenId', type: 'string' })
   @ApiParam({ name: 'plantId', type: 'string' })
