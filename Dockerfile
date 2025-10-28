@@ -1,19 +1,30 @@
-FROM node:20-alpine AS deps
+# -------- Build --------
+FROM node:20-alpine AS build
 WORKDIR /app
 COPY package*.json ./
-RUN npm install --omit=dev   # <-- au lieu de npm ci
+RUN npm ci
+COPY . .
+RUN npm run build
 
-FROM node:20-alpine
+# -------- Runtime --------
+FROM node:20-alpine AS runtime
 ENV NODE_ENV=production
 WORKDIR /app
 
-COPY --from=deps /app/node_modules ./node_modules
-COPY . .
-RUN chown -R node:node /app
-USER node
+# installer curl en root AVANT USER
+RUN apk add --no-cache curl
 
-HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
-  CMD wget -qO- http://127.0.0.1:${PORT:-3000}/health || exit 1
+COPY package*.json ./
+RUN npm ci --omit=dev
+COPY --from=build /app/dist ./dist
+
+COPY docker/entrypoint.sh /entrypoint.sh
+# normaliser fin de ligne + droits
+RUN sed -i 's/\r$//' /entrypoint.sh && chmod +x /entrypoint.sh
+
+# créer l’utilisateur non-root et donner les droits
+RUN adduser -D app && chown -R app:app /app
+USER app
 
 EXPOSE 3000
-CMD ["npm","start"]
+CMD ["/entrypoint.sh"]
